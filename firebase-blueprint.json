@@ -1,0 +1,271 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Global cloud-synced portal configuration, lockdown, announcement, feature toggles, catalog pins, and proxy defaults.",
+      "type": "object",
+      "properties": {
+        "lockdownEnabled": { "type": "boolean" },
+        "lockdownTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "lockdownMessage": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "announcementEnabled": { "type": "boolean" },
+        "announcementText": { "type": "string", "maxLength": 500 },
+        "announcementTone": {
+          "type": "string",
+          "enum": ["neutral", "silver", "amber", "alert"],
+          "maxLength": 20
+        },
+        "announcementPinned": { "type": "boolean" },
+        "announcementDismissible": { "type": "boolean" },
+        "appsEnabled": { "type": "boolean" },
+        "gamesEnabled": { "type": "boolean" },
+        "chatEnabled": { "type": "boolean" },
+        "chatLocked": { "type": "boolean" },
+        "settingsEnabled": { "type": "boolean" },
+        "aboutBlankEnabled": { "type": "boolean" },
+        "disableAds": { "type": "boolean" },
+        "pinnedGameIds": { "type": "array" },
+        "disabledGameIds": { "type": "array" },
+        "cloudProxyEnabled": { "type": "boolean" },
+        "cloudRelayUrl": { "type": "string", "maxLength": 400 },
+        "cloudWispUrl": { "type": "string", "maxLength": 400 },
+        "cloudCustomProxyUrl": { "type": "string", "maxLength": 400 },
+        "chatSlowmodeSeconds": { "type": "number", "minimum": 0, "maximum": 60 },
+        "protectSource": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "lockdownEnabled",
+        "lockdownTitle",
+        "lockdownMessage",
+        "announcementEnabled",
+        "announcementText",
+        "announcementTone",
+        "announcementPinned",
+        "announcementDismissible",
+        "appsEnabled",
+        "gamesEnabled",
+        "chatEnabled",
+        "chatLocked",
+        "settingsEnabled",
+        "aboutBlankEnabled",
+        "disableAds",
+        "pinnedGameIds",
+        "disabledGameIds",
+        "cloudProxyEnabled",
+        "cloudRelayUrl",
+        "cloudWispUrl",
+        "cloudCustomProxyUrl",
+        "chatSlowmodeSeconds",
+        "protectSource",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "ProxyNode": {
+      "title": "ProxyNode",
+      "description": "Cloud-synced proxy, Firebase Function, Cloudflare Worker, Wisp, Bare, Ultraviolet, or Scramjet endpoint.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "kind": {
+          "type": "string",
+          "enum": ["cors-relay", "firebase-proxy", "worker", "wisp", "bare", "uv", "scramjet"],
+          "maxLength": 24
+        },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 400,
+          "pattern": "^(https?|wss?)://.+"
+        },
+        "enabled": { "type": "boolean" },
+        "priority": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "kind", "url", "enabled", "priority", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time community chat message with handle, verified role tag, optional reply quote, and server timestamp.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "handle": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "role": {
+          "type": "string",
+          "enum": ["member", "operator", "owner", "admin", "moderator", "vip", "supporter"],
+          "maxLength": 16
+        },
+        "replyToHandle": { "type": "string", "maxLength": 24 },
+        "replyToText": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "handle", "text", "role", "createdAt"]
+    },
+    "AdminOperator": {
+      "title": "AdminOperator",
+      "description": "Authorized operator UID record for multi-admin Firestore RBAC.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "addedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "label", "addedBy", "createdAt"]
+    },
+    "UserRole": {
+      "title": "UserRole",
+      "description": "Admin-assigned community role, custom badge title, and mute status keyed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "admin", "moderator", "vip", "supporter", "member", "muted"],
+          "maxLength": 16
+        },
+        "customTitle": { "type": "string", "maxLength": 32 },
+        "badgeColor": {
+          "type": "string",
+          "enum": ["purple", "rose", "amber", "emerald", "sky", "zinc", "red", "silver", "violet"],
+          "maxLength": 16
+        },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "customTitle", "badgeColor", "updatedBy", "updatedAt"]
+    },
+    "UserDirectoryEntry": {
+      "title": "UserDirectoryEntry",
+      "description": "Public chat handle entry for discovering members to start direct messages.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "handle": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "handleLower": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "handle", "handleLower", "updatedAt"]
+    },
+    "DmThread": {
+      "title": "DmThread",
+      "description": "Private 1-on-1 direct message thread metadata between two participants.",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array" },
+        "uidA": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uidB": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "handleA": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "handleB": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "lastMessageText": { "type": "string", "maxLength": 400 },
+        "lastSenderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participants", "uidA", "uidB", "handleA", "handleB", "lastMessageText", "lastSenderUid", "createdAt", "updatedAt"]
+    },
+    "DmMessage": {
+      "title": "DmMessage",
+      "description": "Private direct message inside a 1-on-1 DmThread.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderHandle": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "replyToHandle": { "type": "string", "maxLength": 24 },
+        "replyToText": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderHandle", "text", "createdAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Cloud-synced per-user theme, dual dark/light mode, glassmorphism intensity, audio visualizer, proxy routing, and Supabase sync settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "themeMode": { "type": "string", "enum": ["dark", "light", "system"], "maxLength": 12 },
+        "themePreset": { "type": "string", "maxLength": 32 },
+        "bgColor": { "type": "string", "maxLength": 16, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "surfaceColor": { "type": "string", "maxLength": 16, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "accentColor": { "type": "string", "maxLength": 16, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "glassIntensity": { "type": "string", "enum": ["subtle", "frosted", "ultra"], "maxLength": 16 },
+        "smoothTransitions": { "type": "boolean" },
+        "visualizerMode": { "type": "string", "enum": ["spectrum", "wave", "radial", "bars"], "maxLength": 16 },
+        "visualizerSensitivity": { "type": "number" },
+        "proxyEngine": { "type": "string", "enum": ["cors-rewriter", "scramjet", "ultraviolet", "custom"], "maxLength": 24 },
+        "corsRelayUrl": { "type": "string", "maxLength": 400 },
+        "wispUrl": { "type": "string", "maxLength": 400 },
+        "customProxyUrl": { "type": "string", "maxLength": 400 },
+        "searchEngine": { "type": "string", "enum": ["duckduckgo", "google", "brave"], "maxLength": 24 },
+        "tabCloak": { "type": "string", "maxLength": 24 },
+        "supabaseAutoSync": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "themeMode",
+        "themePreset",
+        "bgColor",
+        "surfaceColor",
+        "accentColor",
+        "glassIntensity",
+        "smoothTransitions",
+        "visualizerMode",
+        "visualizerSensitivity",
+        "proxyEngine",
+        "corsRelayUrl",
+        "wispUrl",
+        "customProxyUrl",
+        "searchEngine",
+        "tabCloak",
+        "supabaseAutoSync",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Global Lux Unblocker site policy, announcements, lockdown, slowmode, and proxy config."
+    },
+    "/proxyNodes/{nodeId}": {
+      "schema": { "$ref": "#/entities/ProxyNode" },
+      "description": "Admin-managed cloud proxy endpoints synced live to all visitors."
+    },
+    "/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time Lux Unblocker chatroom messages."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminOperator" },
+      "description": "Operator role registry for cloud admin privileges."
+    },
+    "/userRoles/{uid}": {
+      "schema": { "$ref": "#/entities/UserRole" },
+      "description": "Admin-managed user roles, badges, and mute status."
+    },
+    "/userDirectory/{uid}": {
+      "schema": { "$ref": "#/entities/UserDirectoryEntry" },
+      "description": "Public chat handle lookup directory for initiating DMs."
+    },
+    "/userSettings/{uid}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Private cloud-synced appearance, visualizer, proxy, and Supabase user settings."
+    },
+    "/dmThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/DmThread" },
+      "description": "Private 1-on-1 direct message conversation threads."
+    },
+    "/dmThreads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DmMessage" },
+      "description": "Messages inside a private 1-on-1 direct message thread."
+    }
+  }
+}

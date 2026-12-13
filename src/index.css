@@ -1,0 +1,838 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-cursive: 'Satisfy', Georgia, cursive;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* Dual Theme Defaults (Light Quartz Glass -> overridden on .dark) */
+    --lux-bg: #f3f1fa;
+    --lux-surface: #ffffff;
+    --lux-surface-hover: #eee9fc;
+    --lux-accent: #7c3aed;
+    --lux-accent-fg: #ffffff;
+    --lux-accent-soft: rgba(124, 58, 237, 0.13);
+    --lux-glow: rgba(124, 58, 237, 0.24);
+    --lux-border: rgba(17, 16, 29, 0.11);
+    --lux-border-strong: rgba(124, 58, 237, 0.42);
+    --lux-text: #0f0e1a;
+    --lux-muted: #504b6c;
+
+    --lux-glass-blur: 28px;
+    --lux-glass-bg: rgba(255, 255, 255, 0.78);
+    --lux-glass-bg-strong: rgba(255, 255, 255, 0.92);
+    --lux-glass-rail-bg: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(246, 243, 253, 0.74) 100%
+    );
+    --lux-glass-shadow: 0 22px 54px -22px rgba(24, 20, 48, 0.18);
+    --lux-glass-highlight: rgba(255, 255, 255, 0.94);
+    --lux-input-bg: rgba(255, 255, 255, 0.84);
+    --lux-btn-ghost-bg: rgba(255, 255, 255, 0.72);
+    --lux-btn-ghost-hover: rgba(238, 233, 252, 0.96);
+    --lux-btn-ghost-fg: #141226;
+    --lux-btn-primary-bg: linear-gradient(165deg, #1b1533 0%, #3b2874 100%);
+    --lux-btn-primary-fg: #ffffff;
+    --lux-btn-primary-border: rgba(124, 58, 237, 0.48);
+  }
+
+  :root.dark {
+    --lux-bg: #000000;
+    --lux-surface: #090811;
+    --lux-surface-hover: #141126;
+    --lux-accent: #a855f7;
+    --lux-accent-fg: #ffffff;
+    --lux-accent-soft: rgba(168, 85, 247, 0.18);
+    --lux-glow: rgba(168, 85, 247, 0.46);
+    --lux-border: rgba(255, 255, 255, 0.11);
+    --lux-border-strong: rgba(192, 132, 252, 0.46);
+    --lux-text: #f8faff;
+    --lux-muted: #b7b3cf;
+
+    --lux-glass-bg: linear-gradient(
+      180deg,
+      rgba(17, 14, 29, 0.76) 0%,
+      rgba(6, 5, 12, 0.88) 100%
+    );
+    --lux-glass-bg-strong: rgba(8, 7, 16, 0.94);
+    --lux-glass-rail-bg: linear-gradient(
+      180deg,
+      rgba(12, 10, 24, 0.56) 0%,
+      rgba(12, 10, 24, 0.42) 52%,
+      rgba(18, 12, 34, 0.34) 100%
+    );
+    --lux-glass-shadow: 0 28px 64px -24px rgba(0, 0, 0, 0.94);
+    --lux-glass-highlight: rgba(255, 255, 255, 0.14);
+    --lux-input-bg: rgba(9, 8, 16, 0.84);
+    --lux-btn-ghost-bg: rgba(14, 12, 24, 0.76);
+    --lux-btn-ghost-hover: rgba(26, 21, 43, 0.92);
+    --lux-btn-ghost-fg: #f0ecfc;
+    --lux-btn-primary-bg: linear-gradient(
+      176deg,
+      rgba(255, 255, 255, 0.99) 0%,
+      rgba(243, 232, 255, 0.94) 100%
+    );
+    --lux-btn-primary-fg: #07050c;
+    --lux-btn-primary-border: rgba(255, 255, 255, 0.92);
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    background-color: var(--lux-bg);
+    color: var(--lux-text);
+    font-family: var(--font-sans);
+    letter-spacing: 0em;
+    word-spacing: 0.025em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--lux-accent) 70%, #ffffff);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-cursive {
+  font-family: var(--font-cursive);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.lux-ambient-canvas {
+  position: relative;
+  background-color: var(--lux-bg);
+  color: var(--lux-text);
+}
+
+@keyframes luxAuroraFloat {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.06);
+  }
+}
+
+.lux-blur-orb {
+  animation: luxAuroraFloat 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.lux-blur-orb-lively {
+  animation: luxAuroraFloat 8.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.lux-blur-orb-still {
+  animation: none;
+}
+
+/* Custom sleek glacial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--lux-muted) 28%, transparent);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--lux-muted) 48%, transparent);
+}
+
+/* Seamless Floating Top Bar & Frosted Glass Rail */
+.lux-header-glass {
+  background-color: transparent;
+}
+
+.lux-rail-glass {
+  background: var(--lux-glass-rail-bg);
+  border-right: 1px solid var(--lux-border);
+  box-shadow:
+    inset -1px 0 0 var(--lux-glass-highlight),
+    16px 0 44px -26px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(var(--lux-glass-blur)) saturate(175%);
+  -webkit-backdrop-filter: blur(var(--lux-glass-blur)) saturate(175%);
+}
+
+.lux-surface,
+.lux-card {
+  position: relative;
+  border-radius: var(--lux-card-radius, 16px);
+  background: var(--lux-glass-bg);
+  border: 1px solid var(--lux-border);
+  box-shadow:
+    inset 0 1px 0 var(--lux-glass-highlight),
+    var(--lux-glass-shadow),
+    0 0 40px -24px var(--lux-glow);
+  backdrop-filter: blur(var(--lux-glass-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--lux-glass-blur)) saturate(180%);
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-surface-interactive {
+  position: relative;
+  background: var(--lux-glass-bg);
+  border: 1px solid var(--lux-border);
+  box-shadow:
+    inset 0 1px 0 var(--lux-glass-highlight),
+    0 16px 36px -22px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(var(--lux-glass-blur)) saturate(175%);
+  -webkit-backdrop-filter: blur(var(--lux-glass-blur)) saturate(175%);
+  transition:
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-surface-interactive:hover,
+.lux-surface-interactive:focus-within {
+  background-color: var(--lux-surface-hover);
+  border-color: var(--lux-border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--lux-glass-highlight),
+    0 24px 48px -20px rgba(0, 0, 0, 0.5),
+    0 0 38px -10px var(--lux-glow);
+  transform: translateY(-2px);
+}
+
+.lux-btn-primary {
+  background: var(--lux-btn-primary-bg);
+  color: var(--lux-btn-primary-fg);
+  border: 1px solid var(--lux-btn-primary-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 8px 24px -6px var(--lux-glow);
+  transition:
+    opacity 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-btn-primary:hover {
+  opacity: 0.96;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 14px 32px -4px var(--lux-glow);
+}
+
+.lux-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.lux-btn-ghost {
+  background-color: var(--lux-btn-ghost-bg);
+  color: var(--lux-btn-ghost-fg);
+  border: 1px solid var(--lux-border);
+  box-shadow: inset 0 1px 0 var(--lux-glass-highlight);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  transition:
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-btn-ghost:hover {
+  background-color: var(--lux-btn-ghost-hover);
+  border-color: var(--lux-border-strong);
+  color: var(--lux-text);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 var(--lux-glass-highlight),
+    0 8px 22px -10px var(--lux-glow);
+}
+
+.lux-btn-ghost:active {
+  transform: scale(0.97);
+}
+
+.lux-accent-text {
+  color: var(--lux-accent);
+}
+
+.lux-accent-border {
+  border-color: var(--lux-border-strong);
+}
+
+.lux-perf-grid {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+
+.lux-no-transitions *,
+.lux-no-transitions *::before,
+.lux-no-transitions *::after {
+  transition-duration: 0ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes luxFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lux-enter {
+  animation: luxFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes luxInkDraw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes luxInkBloom {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.52))
+      drop-shadow(0 0 34px color-mix(in srgb, var(--lux-accent) 68%, rgba(168, 85, 247, 0.48)));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.7))
+      drop-shadow(0 0 52px color-mix(in srgb, var(--lux-accent) 82%, rgba(192, 132, 252, 0.6)));
+  }
+}
+
+@keyframes luxWordmarkWrite {
+  0% {
+    opacity: 0.88;
+    transform: translateY(4px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lux-wordmark-write {
+  animation:
+    luxWordmarkWrite 420ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    luxInkBloom 5.4s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.lux-wordmark-flourish {
+  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.78));
+}
+
+.lux-calligraphy-svg {
+  animation: luxInkBloom 5.4s ease-in-out infinite;
+  will-change: filter;
+}
+
+.lux-ink-stroke {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: luxInkDraw var(--draw-dur, 420ms) cubic-bezier(0.32, 0.04, 0.2, 1) var(--draw-delay, 0ms) forwards;
+}
+
+/* Dual-Mode Frosted Glass Command Bar */
+.lux-search-glow {
+  background-color: var(--lux-input-bg);
+  border: 1px solid var(--lux-border);
+  box-shadow:
+    inset 0 1px 0 var(--lux-glass-highlight),
+    var(--lux-glass-shadow);
+  backdrop-filter: blur(var(--lux-glass-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--lux-glass-blur)) saturate(180%);
+  transition:
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-search-glow:focus-within,
+.lux-search-glow:hover {
+  background-color: var(--lux-surface-hover);
+  border-color: var(--lux-border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--lux-glass-highlight),
+    var(--lux-glass-shadow),
+    0 0 42px -14px var(--lux-glow);
+}
+
+.lux-command-dropdown {
+  background-color: var(--lux-glass-bg-strong);
+  border: 1px solid var(--lux-border);
+  box-shadow:
+    inset 0 1px 0 var(--lux-glass-highlight),
+    0 28px 68px -18px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(var(--lux-glass-blur)) saturate(185%);
+  -webkit-backdrop-filter: blur(var(--lux-glass-blur)) saturate(185%);
+}
+
+.lux-input-field {
+  background-color: var(--lux-input-bg);
+  border: 1px solid var(--lux-border);
+  color: var(--lux-text);
+  transition:
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-input-field::placeholder {
+  color: var(--lux-muted);
+  opacity: 0.78;
+}
+
+.lux-input-field:focus {
+  outline: none;
+  border-color: var(--lux-border-strong);
+}
+
+.lux-globe-stage {
+  perspective: 1350px;
+  perspective-origin: 50% 48%;
+}
+
+.lux-globe-track {
+  transform-style: preserve-3d;
+}
+
+.lux-poster-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  box-shadow:
+    0 24px 48px -20px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(192, 132, 252, 0.14);
+  transition:
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-poster-card:hover {
+  box-shadow:
+    0 32px 68px -16px rgba(0, 0, 0, 0.98),
+    0 0 0 1px var(--lux-border-strong),
+    0 0 38px -12px var(--lux-glow);
+}
+
+/* Custom sleek frost scrub / volume slider */
+input[type='range'].lux-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(192, 132, 252, 0.22);
+  cursor: pointer;
+}
+
+input[type='range'].lux-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--lux-accent);
+  border: 2px solid #05050a;
+  box-shadow: 0 0 12px var(--lux-glow);
+  transition: transform 120ms ease;
+}
+
+input[type='range'].lux-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.22);
+}
+
+/* Cinema Kinetic Visuals */
+@keyframes luxKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0.8%, -0.4%, 0);
+  }
+}
+
+@keyframes luxCinemaBeam {
+  0% {
+    opacity: 0.28;
+    transform: translate3d(-18%, -8%, 0) rotate(-14deg) scale(1);
+  }
+  50% {
+    opacity: 0.46;
+    transform: translate3d(12%, 4%, 0) rotate(-10deg) scale(1.06);
+  }
+  100% {
+    opacity: 0.28;
+    transform: translate3d(-18%, -8%, 0) rotate(-14deg) scale(1);
+  }
+}
+
+@keyframes luxSheenSweep {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes luxAmbientPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.03);
+  }
+}
+
+.lux-ken-burns {
+  animation: luxKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.lux-cinema-beam {
+  animation: luxCinemaBeam 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.lux-ambient-pulse {
+  animation: luxAmbientPulse 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.lux-netflix-card {
+  position: relative;
+  transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale3d(var(--sc, 1), var(--sc, 1), 1);
+  box-shadow:
+    0 18px 42px -18px rgba(0, 0, 0, 0.94),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 1px rgba(192, 132, 252, 0.12);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+  will-change: transform;
+}
+
+.lux-netflix-card:hover,
+.lux-netflix-card:focus-visible {
+  --sc: 1.05;
+  z-index: 20;
+  box-shadow:
+    0 34px 72px -18px rgba(0, 0, 0, 0.98),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 0 1px rgba(192, 132, 252, 0.42),
+    0 0 48px -12px var(--lux-glow);
+}
+
+.lux-netflix-card .lux-card-glare {
+  background: radial-gradient(
+    circle 210px at var(--mx, 50%) var(--my, 20%),
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.05) 45%,
+    transparent 74%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.lux-netflix-card:hover .lux-card-glare {
+  opacity: 1;
+}
+
+.lux-netflix-card .lux-sheen-bar {
+  opacity: 0;
+}
+
+.lux-netflix-card:hover .lux-sheen-bar {
+  opacity: 1;
+  animation: luxSheenSweep 720ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.lux-top10-numeral {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.78;
+  letter-spacing: -0.07em;
+  color: rgba(6, 5, 13, 0.96);
+  -webkit-text-stroke: 2.5px rgba(216, 180, 254, 0.48);
+  text-shadow: 0 14px 34px rgba(0, 0, 0, 0.92);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-text-stroke-color 220ms ease;
+}
+
+.group:hover .lux-top10-numeral {
+  transform: translate3d(-4px, -4px, 0) scale(1.05);
+  -webkit-text-stroke-color: var(--lux-accent);
+}
+
+/* Realistic Optical Frost Glass Bezel & Stage */
+.lux-tactile-deck {
+  background: var(--lux-glass-bg);
+  border: 1px solid var(--lux-border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--lux-glass-highlight),
+    var(--lux-glass-shadow);
+  backdrop-filter: blur(var(--lux-glass-blur)) saturate(175%);
+  -webkit-backdrop-filter: blur(var(--lux-glass-blur)) saturate(175%);
+}
+
+.lux-cinema-stage {
+  background: #030307;
+  border: 1px solid rgba(192, 132, 252, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 42px 110px -24px rgba(0, 0, 0, 0.98),
+    0 0 80px -28px var(--lux-glow);
+}
+
+@keyframes luxHeroGlow {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: scale3d(1, 1, 1);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale3d(1.04, 1.04, 1);
+  }
+}
+
+.lux-cinema-aura {
+  animation: luxHeroGlow 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes luxEqBar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes luxSpinVinyl {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lux-eq-bar {
+  transform-origin: bottom;
+  animation: luxEqBar 0.85s ease-in-out infinite;
+}
+
+.lux-spin-vinyl {
+  animation: luxSpinVinyl 9s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-enter,
+  .lux-blur-orb,
+  .lux-calligraphy-svg,
+  .lux-surface-interactive,
+  .lux-search-glow,
+  .lux-btn-primary,
+  .lux-btn-ghost,
+  .lux-poster-card,
+  .lux-ken-burns,
+  .lux-cinema-beam,
+  .lux-ambient-pulse,
+  .lux-cinema-aura,
+  .lux-netflix-card,
+  .lux-sheen-bar,
+  .lux-top10-numeral,
+  .lux-eq-bar,
+  .lux-spin-vinyl {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .lux-wordmark-write {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .lux-ink-stroke {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .lux-cutscene-sweep,
+  .lux-cutscene-ring,
+  .lux-cutscene-sheen,
+  .lux-cutscene-progress,
+  .lux-cutscene-horizon {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@keyframes luxCutsceneSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40%, 0, 0) scaleX(0.85);
+  }
+  40% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(42%, 0, 0) scaleX(1.1);
+  }
+}
+
+@keyframes luxCutsceneRing {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.86) rotate(0deg);
+  }
+  50% {
+    opacity: 0.56;
+    transform: scale(1) rotate(180deg);
+  }
+  100% {
+    opacity: 0.2;
+    transform: scale(0.86) rotate(360deg);
+  }
+}
+
+@keyframes luxCutsceneTitleSheen {
+  0% {
+    background-position: 180% 50%;
+  }
+  100% {
+    background-position: -60% 50%;
+  }
+}
+
+@keyframes luxCutsceneProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes luxCutsceneHorizon {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.08);
+  }
+  25% {
+    opacity: 0.95;
+    transform: scaleX(1);
+  }
+  55% {
+    opacity: 0.35;
+    transform: scaleX(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.12);
+  }
+}
+
+.lux-cutscene-sweep {
+  animation: luxCutsceneSweep 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.lux-cutscene-ring {
+  animation: luxCutsceneRing 14s linear infinite;
+  will-change: transform, opacity;
+}
+
+.lux-cutscene-sheen {
+  background-image: linear-gradient(
+    108deg,
+    #ffffff 0%,
+    #f3e8ff 24%,
+    #d8b4fe 40%,
+    #ffffff 50%,
+    #e9d5ff 62%,
+    #c084fc 100%
+  );
+  background-size: 240% 100%;
+  animation: luxCutsceneTitleSheen 2.1s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
+}
+
+.lux-cutscene-progress {
+  transform-origin: left center;
+  animation: luxCutsceneProgress 4200ms linear forwards;
+  will-change: transform;
+}
+
+.lux-cutscene-horizon {
+  animation: luxCutsceneHorizon 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
